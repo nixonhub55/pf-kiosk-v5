@@ -1,0 +1,94 @@
+@import 'tailwindcss';
+
+/*
+ * FullCalendar v7 (classic theme) aligned to the app's Mantine theme.
+ * v7 renders hashed utility classes, so alignment is done through the
+ * theme's palette CSS variables, redefined here for the calendar subtree
+ * (they normally live on :root), plus a few structural overrides.
+ */
+/* Doubled class outranks the theme's dark-scheme palette overrides. */
+.pf-schedule-calendar.pf-schedule-calendar {
+    /* Light-variant buttons, matching Mantine's `variant="light"` primary. */
+    --fc-classic-button: var(--mantine-primary-color-light);
+    --fc-classic-button-border: var(--mantine-primary-color-light);
+    --fc-classic-button-foreground: var(--mantine-primary-color-light-color);
+
+    /* Strong/active buttons (current view segment) use the filled primary. */
+    --fc-classic-button-strong: var(--mantine-primary-color-filled);
+    --fc-classic-button-strong-border: var(--mantine-primary-color-filled);
+    --fc-classic-button-outline: var(--mantine-primary-color-light-color);
+
+    --fc-classic-primary: var(--mantine-primary-color-filled);
+    --fc-classic-primary-foreground: var(--mantine-primary-color-contrast);
+    --fc-classic-today: var(--mantine-primary-color-light);
+    --fc-classic-border: var(--mantine-color-gray-3);
+    --fc-classic-foreground: var(--mantine-color-black);
+    --fc-classic-muted-foreground: var(--mantine-color-dimmed);
+    --fc-classic-faint-foreground: var(--mantine-color-gray-5);
+}
+
+/* Stored announcement HTML (Blade details page styles for tables/images). */
+.pf-announcement-content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0;
+}
+
+.pf-announcement-content th,
+.pf-announcement-content td {
+    border: 1px solid var(--mantine-color-gray-3);
+    padding: 8px;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+.pf-announcement-content th {
+    background-color: var(--mantine-color-gray-1);
+}
+
+.pf-announcement-content img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Toolbar title (rendered as a div with role="heading" by FullCalendar). */
+.pf-schedule-calendar [role='heading'] {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+/*
+ * Toolbar buttons are the only <button> elements inside the calendar.
+ * Normalize them to the light variant; the selected view segment
+ * (aria-pressed) keeps the filled primary.
+ */
+.pf-schedule-calendar button {
+    background-color: var(--mantine-primary-color-light);
+    border-color: transparent;
+    color: var(--mantine-primary-color-light-color);
+}
+
+.pf-schedule-calendar button[aria-pressed='true'],
+.pf-schedule-calendar button[aria-selected='true'] {
+    background-color: var(--mantine-primary-color-filled);
+    color: var(--mantine-primary-color-contrast);
+}
+
+/*
+ * Event chips render their SP colour via eventContent; drop the theme's
+ * default-coloured border/background on the event element itself.
+ */
+.pf-schedule-calendar .pf-schedule-event-clickable,
+.pf-schedule-calendar .pf-schedule-event-static {
+    background-color: transparent;
+    border-color: transparent;
+}
+
+/* Pointer only where clicking triggers the details modal / page. */
+.pf-schedule-calendar .pf-schedule-event-clickable {
+    cursor: pointer;
+}
+
+.pf-schedule-calendar .pf-schedule-event-static {
+    cursor: default;
+}

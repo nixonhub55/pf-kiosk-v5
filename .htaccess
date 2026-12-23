@@ -1,0 +1,7 @@
+<FilesMatch "^\.env(?:\..*)?$">
+    Require all denied
+</FilesMatch>
+
+RewriteEngine On
+RewriteRule ^assets/(.+)$ dist/assets/$1 [END]
+RewriteRule ^(?:|login(?:/mfa)?/?|new-password/?|forgot-password/?|mail-test/?|user(?:/.*)?)$ dist/index.html [END]

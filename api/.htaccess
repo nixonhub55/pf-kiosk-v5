@@ -1,0 +1,5 @@
+DirectorySlash Off
+RewriteOptions AllowNoSlash
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^ index.php [END]
